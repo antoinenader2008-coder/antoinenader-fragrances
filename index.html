@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Cologne Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+header {
+    text-align: center;
+    padding: 60px 20px;
+}
+header h1 {
+    font-size: 3.5rem;
+    margin: 0;
+    background: linear-gradient(45deg, #ff9966, #ff5e62);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+.card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.2);
+}
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+.card h3 {
+    margin: 15px 0 5px;
+}
+.card p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(0,0,0,0.3);
+    margin-top: 40px;
+}
+.search-bar {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.search-bar input {
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: none;
+    width: 60%;
+    font-size: 1rem;
+    outline: none;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Ultimate Cologne Collection</h1>
+    <p>Explore 1000+ Premium Fragrances From Around The World</p>
+</header>
+
+<div class="search-bar">
+    <input type="text" id="search" placeholder="Search for a cologne..." onkeyup="searchCologne()">
+</div>
+
+<div class="container" id="cologneContainer"></div>
+
+<footer>
+    <p>© 2026 Ultimate Cologne Collection | Designed with Style & Elegance</p>
+    <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 5px;">Created by Antoine Nader</p>
+</footer>
+
+<script>
+const container = document.getElementById('cologneContainer');
+
+const fragranceTypes = ["Woody", "Fresh", "Citrus", "Oriental", "Spicy", "Aquatic", "Floral", "Sweet"];
+
+let colognes = [];
+
+// Real Luxury Niche Fragrances
+const nicheColognes = [
+    { name: "Creed Aventus", description: "Fruity-smoky pineapple masterpiece with bold projection.", image: "https://picsum.photos/seed/aventus/400/500" },
+    { name: "Baccarat Rouge 540", description: "Sweet, airy saffron and amberwood luxury scent.", image: "https://picsum.photos/seed/br540/400/500" },
+    { name: "Parfums de Marly Layton", description: "Apple, vanilla and spicy elegance.", image: "https://picsum.photos/seed/layton/400/500" },
+    { name: "Xerjoff Naxos", description: "Honey, tobacco and citrus richness.", image: "https://picsum.photos/seed/naxos/400/500" },
+    { name: "Amouage Interlude Man", description: "Dark incense, amber and smoky intensity.", image: "https://picsum.photos/seed/interlude/400/500" },
+    { name: "Byredo Gypsy Water", description: "Fresh woody citrus with soft vanilla base.", image: "https://picsum.photos/seed/gypsy/400/500" },
+    { name: "Roja Elysium", description: "Bright citrus freshness with refined depth.", image: "https://picsum.photos/seed/elysium/400/500" },
+    { name: "Maison Francis Kurkdjian Oud Satin Mood", description: "Velvety oud with sweet rose elegance.", image: "https://picsum.photos/seed/oudsatin/400/500" },
+    { name: "Initio Oud for Greatness", description: "Powerful oud blended with lavender and saffron.", image: "https://picsum.photos/seed/oudgreat/400/500" },
+    { name: "Frederic Malle Portrait of a Lady", description: "Luxurious rose and patchouli statement scent.", image: "https://picsum.photos/seed/portrait/400/500" }
+];
+
+// Add niche fragrances first
+colognes = [...nicheColognes];
+
+// Luxury Niche Brand & Name Generator
+const brands = [
+    "Creed", "Xerjoff", "Amouage", "Parfums de Marly", "Roja", "Initio", "Byredo",
+    "Maison Francis Kurkdjian", "Frederic Malle", "Bond No. 9", "Nishane",
+    "Memo Paris", "Clive Christian", "Mancera", "Montale", "Tiziana Terenzi",
+    "Vilhelm Parfumerie", "Maison Crivelli", "Ormonde Jayne", "Penhaligon's"
+];
+
+const fragranceNames = [
+    "Oud Royale", "Midnight Elixir", "Velvet Amber", "Imperial Noir",
+    "Golden Oud", "Royal Tobacco", "Saffron Dream", "Mystic Leather",
+    "Eternal Rose", "Dark Vanilla", "Silver Incense", "Azure Citrus",
+    "Sacred Woods", "Obsidian Spice", "Crystal Musk", "Infinite Oud",
+    "Majestic Amber", "Solar Bloom", "Velour Intense", "Arabian Night"
+];
+
+// Generate remaining to reach 1000+ with real-sounding names
+for (let i = nicheColognes.length; i < 1000; i++) {
+    const brand = brands[Math.floor(Math.random() * brands.length)];
+    const fragName = fragranceNames[Math.floor(Math.random() * fragranceNames.length)];
+    const type = fragranceTypes[Math.floor(Math.random() * fragranceTypes.length)];
+
+    const cologne = {
+        name: `${brand} ${fragName}`,
+        description: `${type} niche fragrance crafted with luxurious ingredients and exceptional performance.`,
+        image: `https://picsum.photos/seed/${brand.replace(/\s/g,'')}${i}/400/500`
+    };
+
+    colognes.push(cologne);
+}
+
+function displayColognes(list) {
+    container.innerHTML = "";
+    list.forEach(cologne => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <img src="${cologne.image}" alt="${cologne.name}">
+            <h3>${cologne.name}</h3>
+            <p>${cologne.description}</p>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function searchCologne() {
+    const searchValue = document.getElementById('search').value.toLowerCase();
+    const filtered = colognes.filter(cologne =>
+        cologne.name.toLowerCase().includes(searchValue) ||
+        cologne.description.toLowerCase().includes(searchValue)
+    );
+    displayColognes(filtered);
+}
+
+displayColognes(colognes);
+</script>
+
+</body>
+</html>
+
+
